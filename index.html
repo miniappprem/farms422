@@ -526,41 +526,39 @@ html, body {
 }
 
 /* =========================================
-   4. CONTENU & GRILLE PRODUITS
+   4. STORY UNIQUE NOUVEAUTÉS & GRILLE PRODUITS
 ========================================= */
 .view { display: none; padding: 14px 16px; }
 .view.active { display: block; }
 
 .stories-row {
   display: flex;
+  align-items: center;
   gap: 14px;
   margin-bottom: 16px;
-  overflow-x: auto;
-  padding: 2px 0;
 }
 .story-item {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  flex-shrink: 0;
 }
 .story-ring {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   padding: 2.5px;
-  background: linear-gradient(135deg, var(--accent), #fbbf24, rgba(255,255,255,0.3));
+  background: linear-gradient(135deg, var(--accent), #fbbf24, #ff5c6c);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.2s;
+  box-shadow: 0 4px 16px rgba(124, 115, 230, 0.25);
 }
-.story-item.active .story-ring {
-  box-shadow: 0 0 18px var(--accent);
-  transform: scale(1.05);
+.story-item:active .story-ring {
+  transform: scale(0.95);
 }
 .story-inner {
   width: 100%;
@@ -572,23 +570,19 @@ html, body {
   justify-content: center;
   color: var(--accent);
   overflow: hidden;
-}
-.story-inner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  border: 2px solid var(--bg);
 }
 .story-count-badge {
   position: absolute;
   bottom: -2px;
   right: -2px;
-  min-width: 20px;
-  height: 20px;
+  min-width: 21px;
+  height: 21px;
   padding: 0 5px;
-  border-radius: 10px;
+  border-radius: 11px;
   background: var(--accent);
   color: #09090b;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 900;
   display: flex;
   align-items: center;
@@ -596,17 +590,165 @@ html, body {
   border: 2px solid var(--bg);
 }
 .story-label {
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 600;
-  max-width: 66px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.story-item.active .story-label {
+  font-size: 11.5px;
   color: #ffffff;
   font-weight: 700;
+}
+
+/* LECTEUR STORY PLEIN ÉCRAN */
+#storyViewerOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  background: #000000;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 500px;
+  margin: 0 auto;
+}
+#storyViewerOverlay.open {
+  display: flex;
+}
+.story-bg-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+.story-top-grad {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.story-bottom-grad {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 280px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 55%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.story-header-ui {
+  position: relative;
+  z-index: 5;
+  padding: calc(12px + var(--safe-top)) 14px 10px;
+}
+.story-progress-bars {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.story-bar-seg {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+.story-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  transition: width 0.1s linear;
+}
+.story-bar-seg.done .story-bar-fill {
+  width: 100%;
+}
+.story-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.story-author-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.story-author-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #fff;
+}
+.story-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.story-tap-zones {
+  position: absolute;
+  inset: 80px 0 170px 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 38% 62%;
+}
+.story-footer-ui {
+  position: relative;
+  z-index: 5;
+  padding: 16px 18px calc(24px + var(--safe-bottom));
+}
+.story-prod-cat {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-active);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.story-prod-title {
+  font-size: 22px;
+  font-weight: 900;
+  margin: 0 0 4px;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+}
+.story-prod-price {
+  font-size: 14px;
+  color: rgba(255,255,255,0.82);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.story-add-cart-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: var(--accent);
+  color: #09090b;
+  font-size: 15px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+.story-add-cart-btn:active {
+  transform: scale(0.98);
 }
 
 .products-grid {
@@ -1570,7 +1712,20 @@ html, body {
 
   <!-- VUE 1 : MENU / CATALOGUE -->
   <section id="view-menu" class="view active">
-    <div class="stories-row" id="storiesRow"></div>
+    <!-- UNE SEULE STORY NOUVEAUTÉ -->
+    <div class="stories-row" id="storiesRow">
+      <div class="story-item" id="storyNewBtn">
+        <div class="story-ring">
+          <div class="story-inner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+            </svg>
+          </div>
+          <span class="story-count-badge" id="storyNewCount">0</span>
+        </div>
+        <span class="story-label">Nouveautés</span>
+      </div>
+    </div>
 
     <div id="productsGrid" class="products-grid"></div>
 
@@ -1871,6 +2026,47 @@ html, body {
   </nav>
 </div>
 
+<!-- LECTEUR STORY PLEIN ÉCRAN (NOUVEAUTÉS) -->
+<div id="storyViewerOverlay">
+  <div id="storyMediaContainer" style="position:absolute; inset:0; z-index:1;"></div>
+  <div class="story-top-grad"></div>
+  <div class="story-bottom-grad"></div>
+
+  <div class="story-header-ui">
+    <div class="story-progress-bars" id="storyProgressBars"></div>
+    <div class="story-top-bar">
+      <div class="story-author-info">
+        <img id="storyViewerLogo" class="story-author-avatar" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="Logo">
+        <div>
+          <div style="font-size:13px; font-weight:800; color:#fff;">Nouveautés • COFFEE FARM</div>
+          <div id="storyCounterText" style="font-size:11px; color:rgba(255,255,255,0.75);">1 / 10</div>
+        </div>
+      </div>
+      <button id="closeStoryViewerBtn" class="story-close-btn">×</button>
+    </div>
+  </div>
+
+  <!-- ZONES DE TAP GAUCHE / DROITE -->
+  <div class="story-tap-zones">
+    <div id="storyPrevZone"></div>
+    <div id="storyNextZone"></div>
+  </div>
+
+  <div class="story-footer-ui">
+    <span class="story-prod-cat" id="storyProdCat">CATÉGORIE</span>
+    <h2 class="story-prod-title" id="storyProdTitle">Nom du produit</h2>
+    <div class="story-prod-price" id="storyProdPrice">Dès 20,00 € • 1g</div>
+    <button id="storyAddCartBtn" class="story-add-cart-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <span>Ajouter au panier</span>
+    </button>
+  </div>
+</div>
+
 <!-- MODALE DÉTAIL PRODUIT -->
 <div id="productOverlay" class="overlay"></div>
 <div id="productSheet" class="bottom-sheet">
@@ -2020,7 +2216,7 @@ html, body {
         <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
           <img id="adminLogoPreview" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="Aperçu Logo" style="width:60px; height:60px; border-radius:16px; object-fit:cover; border:1px solid var(--border-active);">
           <div style="font-size:12px; color:var(--muted); line-height:1.4;">
-            Ce logo s'affiche en haut de la boutique, sur la carte de fidélité VIP et par défaut sur les fiches produits.
+            Ce logo s'affiche en haut de la boutique, sur la carte de fidélité VIP et dans les stories.
           </div>
         </div>
         <input type="text" id="fBrandLogoUrl" class="field-input" placeholder="Lien URL de votre logo (https://...)">
@@ -2055,15 +2251,12 @@ const MENU_VERSION = "v2_nouveau_menu_2026";
 function applyBrandLogo(url) {
   BRAND_LOGO = url || "https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg";
   localStorage.setItem("cf42_brand_logo", BRAND_LOGO);
-  const headerImg = document.getElementById("headerLogoImg");
-  const loyaltyImg = document.getElementById("loyaltyLogoImg");
-  const previewImg = document.getElementById("adminLogoPreview");
-  const splashImg = document.getElementById("splashBgImg");
+  const ids = ["headerLogoImg", "loyaltyLogoImg", "adminLogoPreview", "splashBgImg", "storyViewerLogo"];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.src = BRAND_LOGO;
+  });
   const ambientBg = document.getElementById("ambientBg");
-  if (headerImg) headerImg.src = BRAND_LOGO;
-  if (loyaltyImg) loyaltyImg.src = BRAND_LOGO;
-  if (previewImg) previewImg.src = BRAND_LOGO;
-  if (splashImg) splashImg.src = BRAND_LOGO;
   if (ambientBg) ambientBg.style.backgroundImage = `url('${BRAND_LOGO}')`;
 }
 applyBrandLogo(BRAND_LOGO);
@@ -2204,7 +2397,6 @@ const INITIAL_PRODUCTS = [
   }
 ];
 
-// AVIS CLIENTS INITIAUX
 const INITIAL_REVIEWS = [
   {
     id: "rev_1",
@@ -2256,7 +2448,6 @@ document.getElementById("loyaltyMemberName").textContent = fullName;
 document.getElementById("setUsername").textContent = userHandle || "—";
 document.getElementById("setUserId").textContent = user && user.id ? String(user.id) : "—";
 
-// Numéro de carte fidélité unique basé sur l'ID Telegram
 const uidDigits = user && user.id ? String(user.id).padStart(8, "0").slice(-8) : "88420019";
 document.getElementById("loyaltySerial").textContent = `CF42 • ${uidDigits.slice(0, 4)} • ${uidDigits.slice(4, 8)}`;
 
@@ -2364,7 +2555,6 @@ function showToast(msg) {
 // =========================================
 async function loadAppData() {
   try {
-    // 1. Logo / Config
     const cfgSnap = await getDocs(collection(db, "config"));
     cfgSnap.forEach(d => {
       if (d.id === "branding" && d.data().logoUrl) {
@@ -2372,7 +2562,6 @@ async function loadAppData() {
       }
     });
 
-    // 2. Produits
     const snap = await getDocs(collection(db, "products"));
     const localVer = localStorage.getItem("cf42_menu_ver");
 
@@ -2395,7 +2584,6 @@ async function loadAppData() {
       });
     }
 
-    // 3. Avis Clients
     const revSnap = await getDocs(collection(db, "reviews"));
     if (revSnap.empty) {
       for (const r of INITIAL_REVIEWS) {
@@ -2410,7 +2598,7 @@ async function loadAppData() {
     REVIEWS = [...INITIAL_REVIEWS];
   }
 
-  renderStories();
+  updateStoryBadge();
   renderCategories();
   renderProducts();
   renderReviews();
@@ -2420,62 +2608,126 @@ async function loadAppData() {
 loadAppData();
 
 // =========================================
-// 4. STORIES NOUVEAUTÉS DYNAMIQUES
+// 4. LECTEUR STORY PLEIN ÉCRAN (UNE SEULE STORY NOUVEAUTÉS)
 // =========================================
-function renderStories() {
-  const row = document.getElementById("storiesRow");
-  row.innerHTML = "";
+let storyItems = [];
+let storyIndex = 0;
+let storyTimer = null;
+let storyProgressVal = 0;
+
+function updateStoryBadge() {
   const newProds = PRODUCTS.filter(p => isProductNew(p));
-
-  // Bulle principale "Nouveautés"
-  const mainStory = document.createElement("div");
-  mainStory.className = "story-item" + (state.onlyNew ? " active" : "");
-  mainStory.id = "storyNewBtn";
-  mainStory.innerHTML = `
-    <div class="story-ring">
-      <div class="story-inner">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
-        </svg>
-      </div>
-      <span class="story-count-badge">${newProds.length}</span>
-    </div>
-    <span class="story-label">Nouveautés</span>
-  `;
-  mainStory.onclick = () => {
-    playTapSound();
-    state.onlyNew = !state.onlyNew;
-    state.category = "Tout";
-    state.onlyFavorites = false;
-    document.getElementById("toggleFavFilterBtn").classList.remove("active");
-    renderStories();
-    renderCategories();
-    renderProducts();
-    showToast(state.onlyNew ? `Nouveautés (${newProds.length}) ✨` : "Tout le catalogue");
-  };
-  row.appendChild(mainStory);
-
-  // Bulles rapides des produits en story Nouveautés
-  newProds.forEach(prod => {
-    const media = (prod.mediaUrls && prod.mediaUrls[0]) || BRAND_LOGO;
-    const isVid = media.match(/\.(mp4|webm|mov)/i);
-    const item = document.createElement("div");
-    item.className = "story-item";
-    item.innerHTML = `
-      <div class="story-ring">
-        <div class="story-inner">
-          ${isVid ? `<img src="${BRAND_LOGO}" alt="${prod.name}">` : `<img src="${media}" alt="${prod.name}">`}
-        </div>
-      </div>
-      <span class="story-label">${prod.name}</span>
-    `;
-    item.onclick = () => {
-      playTapSound();
-      openProductModal(prod);
-    };
-    row.appendChild(item);
-  });
+  const badge = document.getElementById("storyNewCount");
+  if (badge) badge.textContent = newProds.length;
 }
+
+function openStoryViewer() {
+  storyItems = PRODUCTS.filter(p => isProductNew(p));
+  if (storyItems.length === 0) {
+    showToast("Aucune nouveauté pour le moment");
+    return;
+  }
+  storyIndex = 0;
+  document.getElementById("storyViewerOverlay").classList.add("open");
+  renderStorySlide();
+}
+
+function closeStoryViewer() {
+  clearInterval(storyTimer);
+  document.getElementById("storyViewerOverlay").classList.remove("open");
+  document.getElementById("storyMediaContainer").innerHTML = "";
+}
+
+function renderStorySlide() {
+  clearInterval(storyTimer);
+  const prod = storyItems[storyIndex];
+  if (!prod) return closeStoryViewer();
+
+  // Barres de progression en haut
+  const barsBox = document.getElementById("storyProgressBars");
+  barsBox.innerHTML = "";
+  storyItems.forEach((_, idx) => {
+    const seg = document.createElement("div");
+    seg.className = "story-bar-seg" + (idx < storyIndex ? " done" : "");
+    seg.innerHTML = `<div class="story-bar-fill" id="storyFill_${idx}" style="width:${idx < storyIndex ? '100%' : '0%'}"></div>`;
+    barsBox.appendChild(seg);
+  });
+
+  // Vidéo ou Image du produit
+  const mediaContainer = document.getElementById("storyMediaContainer");
+  const media = (prod.mediaUrls && prod.mediaUrls[0]) || BRAND_LOGO;
+  const isVid = media.match(/\.(mp4|webm|mov)/i);
+  mediaContainer.innerHTML = isVid
+    ? `<video class="story-bg-media" src="${media}" autoplay loop muted playsinline webkit-playsinline></video>`
+    : `<img class="story-bg-media" src="${media}" alt="${prod.name}">`;
+
+  // Infos produit
+  const firstOpt = prod.options && prod.options.length ? prod.options[0] : { name: "1g", price: 0 };
+  document.getElementById("storyCounterText").textContent = `${storyIndex + 1} / ${storyItems.length}`;
+  document.getElementById("storyProdCat").textContent = prod.category;
+  document.getElementById("storyProdTitle").textContent = prod.name;
+  document.getElementById("storyProdPrice").textContent = `Dès ${formatMoney(firstOpt.price)} • ${firstOpt.name}`;
+
+  // Progression automatique (6 secondes par story)
+  storyProgressVal = 0;
+  const currentFill = document.getElementById(`storyFill_${storyIndex}`);
+  storyTimer = setInterval(() => {
+    storyProgressVal += 100 / 60; // 60 ticks de 100ms = 6s
+    if (currentFill) currentFill.style.width = Math.min(100, storyProgressVal) + "%";
+    if (storyProgressVal >= 100) {
+      nextStorySlide();
+    }
+  }, 100);
+}
+
+function nextStorySlide() {
+  if (storyIndex < storyItems.length - 1) {
+    storyIndex++;
+    renderStorySlide();
+  } else {
+    closeStoryViewer();
+  }
+}
+
+function prevStorySlide() {
+  if (storyIndex > 0) {
+    storyIndex--;
+    renderStorySlide();
+  } else {
+    renderStorySlide();
+  }
+}
+
+document.getElementById("storyNewBtn").onclick = () => {
+  playTapSound();
+  openStoryViewer();
+};
+document.getElementById("closeStoryViewerBtn").onclick = () => {
+  playTapSound();
+  closeStoryViewer();
+};
+document.getElementById("storyPrevZone").onclick = () => {
+  playTapSound();
+  prevStorySlide();
+};
+document.getElementById("storyNextZone").onclick = () => {
+  playTapSound();
+  nextStorySlide();
+};
+
+// Bouton "Ajouter au panier" dans la story
+document.getElementById("storyAddCartBtn").onclick = () => {
+  const prod = storyItems[storyIndex];
+  if (!prod) return;
+  const opt = prod.options && prod.options.length ? prod.options[0] : { name: "1g", price: 0 };
+  const key = prod.id + "::" + opt.name;
+  const media = (prod.mediaUrls && prod.mediaUrls[0]) || BRAND_LOGO;
+  if (state.cart[key]) state.cart[key].qty++;
+  else state.cart[key] = { key, name: prod.name, option: opt.name, price: opt.price, media, isVid: !!media.match(/\.(mp4|webm|mov)/i), qty: 1 };
+  playTapSound();
+  updateCartUI();
+  showToast(`${prod.name} (${opt.name}) ajouté au panier`);
+};
 
 function renderCategories() {
   const bar = document.getElementById("categoryBar");
@@ -2492,7 +2744,6 @@ function renderCategories() {
       playTapSound();
       state.category = cat;
       state.onlyNew = false;
-      renderStories();
       renderCategories();
       renderProducts();
     };
@@ -2648,7 +2899,6 @@ document.querySelectorAll(".sort-chip").forEach(chip => {
     state.onlyNew = state.sort === "newest";
     document.getElementById("sortDropdown").classList.remove("open");
     document.getElementById("sortToggleBtn").classList.remove("active");
-    renderStories();
     renderProducts();
   };
 });
@@ -2662,7 +2912,6 @@ document.getElementById("resetFiltersBtn").onclick = () => {
   searchInput.value = "";
   clearSearchBtn.style.display = "none";
   document.getElementById("toggleFavFilterBtn").classList.remove("active");
-  renderStories();
   renderCategories();
   renderProducts();
 };
@@ -3010,7 +3259,7 @@ document.querySelectorAll(".nav-item").forEach(item => {
 });
 
 // =========================================
-// 9. PANNEAU ADMIN COMPLETS (PRODUITS, STORY, AVIS, LOGO)
+// 9. PANNEAU ADMIN COMPLET (PRODUITS, STORY, AVIS, LOGO)
 // =========================================
 let pinCode = "", editingId = null, editingReviewId = null;
 const TARGET_PIN = "2004";
@@ -3051,7 +3300,6 @@ function updatePinDots() {
   document.querySelectorAll("#pinDots .pin-dot").forEach((dot, i) => dot.classList.toggle("filled", i < pinCode.length));
 }
 
-// Changement d'onglet dans l'admin
 document.querySelectorAll(".admin-tab-btn").forEach(btn => {
   btn.onclick = () => {
     playTapSound();
@@ -3080,7 +3328,6 @@ function closeAdminDash() {
 document.getElementById("closeAdminDashBtn").onclick = closeAdminDash;
 document.getElementById("adminDashOverlay").onclick = closeAdminDash;
 
-// --- GESTION PRODUITS & STORY NOUVEAUTÉS ---
 function renderAdminList() {
   const box = document.getElementById("adminProdList");
   box.innerHTML = "";
@@ -3113,7 +3360,7 @@ window.toggleProdStory = async (id) => {
   p.isNew = !isProductNew(p);
   await setDoc(doc(db, "products", p.id), p);
   renderAdminList();
-  renderStories();
+  updateStoryBadge();
   renderProducts();
   showToast(p.isNew ? "Ajouté à la story Nouveautés ✨" : "Retiré de la story Nouveautés");
 };
@@ -3168,7 +3415,7 @@ window.deleteAdminProd = async (id) => {
   await deleteDoc(doc(db, "products", id));
   PRODUCTS = PRODUCTS.filter(p => p.id !== id);
   renderAdminList();
-  renderStories();
+  updateStoryBadge();
   renderCategories();
   renderProducts();
   showToast("Produit supprimé");
@@ -3205,13 +3452,12 @@ document.getElementById("saveProdBtn").onclick = async () => {
 
   document.getElementById("adminForm").style.display = "none";
   renderAdminList();
-  renderStories();
+  updateStoryBadge();
   renderCategories();
   renderProducts();
   showToast("Catalogue mis à jour ✓");
 };
 
-// --- GESTION DES AVIS CLIENTS DANS L'ADMIN ---
 function renderAdminReviewsList() {
   const box = document.getElementById("adminReviewsList");
   box.innerHTML = "";
@@ -3301,7 +3547,6 @@ document.getElementById("saveReviewBtn").onclick = async () => {
   showToast("Avis enregistré ✓");
 };
 
-// --- GESTION DU LOGO DANS L'ADMIN ---
 document.getElementById("saveBrandLogoBtn").onclick = async () => {
   const url = document.getElementById("fBrandLogoUrl").value.trim();
   if (!url) return showToast("Indique une URL d'image valide");
@@ -3309,7 +3554,6 @@ document.getElementById("saveBrandLogoBtn").onclick = async () => {
   try {
     await setDoc(doc(db, "config", "branding"), { logoUrl: url });
   } catch (e) {}
-  renderStories();
   renderProducts();
   showToast("Logo mis à jour ✓");
 };
