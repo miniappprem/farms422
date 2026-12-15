@@ -2039,7 +2039,7 @@ html, body {
         <img id="storyViewerLogo" class="story-author-avatar" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="Logo">
         <div>
           <div style="font-size:13px; font-weight:800; color:#fff;">Nouveautés • COFFEE FARM</div>
-          <div id="storyCounterText" style="font-size:11px; color:rgba(255,255,255,0.75);">1 / 10</div>
+          <div id="storyCounterText" style="font-size:11px; color:rgba(255,255,255,0.75);">1 / 13</div>
         </div>
       </div>
       <button id="closeStoryViewerBtn" class="story-close-btn">×</button>
@@ -2246,7 +2246,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 let BRAND_LOGO = localStorage.getItem("cf42_brand_logo") || "https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg";
-const MENU_VERSION = "v2_nouveau_menu_2026";
+const MENU_VERSION = "v3_menu_videos_2026";
 
 function applyBrandLogo(url) {
   BRAND_LOGO = url || "https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg";
@@ -2261,15 +2261,51 @@ function applyBrandLogo(url) {
 }
 applyBrandLogo(BRAND_LOGO);
 
-// MENU INITIAL
+// NOUVEAU MENU COMPLET AVEC VIDÉOS
 const INITIAL_PRODUCTS = [
   {
-    id: "prod_cali_espagnol",
-    name: "Cali espagnol 🇪🇸",
-    category: "BEUH🍀",
-    description: "Cali espagnol sélection • +PV pour plus d'infos",
+    id: "prod_tazz",
+    name: "TAZZ💊",
+    category: "TAZZ💊",
+    description: "+ PV pour plus d'infos",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797351794174-21b3bc86-e3e6-4507-8c42-0dcbf18ae278.mp4"],
+    options: [
+      { name: "3", price: 20 },
+      { name: "10", price: 50 }
+    ]
+  },
+  {
+    id: "prod_double_static",
+    name: "DOUBLE STATIC⚡️",
+    category: "STATIC⚡️",
+    description: "+ PV",
+    isNew: true,
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371051912-2af77428-e8a3-4e5e-b445-a6d38e4534b9.mp4"],
+    options: [
+      { name: "2g", price: 30 },
+      { name: "10g", price: 120 }
+    ]
+  },
+  {
+    id: "prod_steaky_fingers",
+    name: "STEAKY FINGERS🐼",
+    category: "FILTRÉ🍫",
+    description: "Steaky Fingers sélection",
+    isNew: true,
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371110473-c52ca0d4-0dc1-4a71-952c-24f86ee285aa.mp4"],
+    options: [
+      { name: "2g", price: 50 },
+      { name: "10g", price: 150 }
+    ]
+  },
+  {
+    id: "prod_cali_espagnol",
+    name: "CALI ESPAGNOL🇪🇸",
+    category: "BEUH🍀",
+    description: "Cali Espagnol sélection",
+    isNew: true,
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371141312-11f5d85b-8f6d-43f5-b555-d0def8b40ea4.mp4"],
     options: [
       { name: "3,5g", price: 20 },
       { name: "10g", price: 60 },
@@ -2280,23 +2316,23 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: "prod_vvs_tanger",
-    name: "Vvs Tanger 🇲🇦",
-    category: "FILTRER🍫",
-    description: "Vvs Tanger • +PV",
+    name: "VVS TANGER🇲🇦",
+    category: "FILTRÉ🍫",
+    description: "+ PV",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371359996-cad31d49-77ef-493c-9774-557583c7ac57.mp4"],
     options: [
       { name: "1g", price: 20 },
       { name: "10g", price: 180 }
     ]
   },
   {
-    id: "prod_filtrer_cherry_runtz",
-    name: "Filtrer x3 90u cherry runtz 🍒",
-    category: "FILTRER🍫",
-    description: "Filtrer x3 90u Cherry Runtz",
+    id: "prod_filtre_cherry_runtz",
+    name: "FILTRÉ X3 90u CHERRY RUNTZ🍒",
+    category: "FILTRÉ🍫",
+    description: "Filtré x3 90u Cherry Runtz",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371421897-9fa99090-fecd-47f4-8d29-eee19416cf4d.mp4"],
     options: [
       { name: "5g", price: 40 },
       { name: "10g", price: 80 },
@@ -2306,11 +2342,11 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: "prod_static_room_us",
-    name: "Static room us 🇺🇸",
+    name: "STATIC ROOM US LABEL ROSE🌸",
     category: "STATIC⚡️",
-    description: "Label rose 🌸",
+    description: "Static Room US • Label Rose 🌸",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371468904-92999a7c-e33a-4be6-8c68-f4a8d870c980.mp4"],
     options: [
       { name: "1g", price: 50 },
       { name: "10g", price: 400 }
@@ -2318,11 +2354,11 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: "prod_cali_plates_usa",
-    name: "Cali plates usa 🇺🇸",
+    name: "CALI PLATES USA🇺🇸",
     category: "STATIC⚡️",
-    description: "Strain : Lemon cane, Tropicana Runtz, Gush mintz • +PV",
+    description: "STRAIN: LEMON CANE🍋, TROPICANA RUNTZ🦜, GUSH MINTZ🏔️ • +PV",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371538472-03385f31-7871-4b1a-8dc6-8283d53ddf34.mp4"],
     options: [
       { name: "1g", price: 30 },
       { name: "5g", price: 130 },
@@ -2331,23 +2367,23 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: "prod_beuh_cali_us",
-    name: "Beuh cali US 🇺🇸🍀",
+    name: "BEUH CALI US🇺🇸",
     category: "BEUH🍀",
-    description: "Provenance Californie USA • +PV",
+    description: "Provenance Californie USA🐻 • +PV",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371587026-83408dc8-3423-4245-9e87-ed481d97917b.mp4"],
     options: [
       { name: "2g", price: 20 },
       { name: "10g", price: 100 }
     ]
   },
   {
-    id: "prod_frozen_premium",
-    name: "Frozen prenium 🥶",
+    id: "prod_frozen_prenium_nectar",
+    name: "FROZEN PRENIUM NECTAR BOYS🥶",
     category: "FROZEN🥶",
-    description: "Nectar boys • +PV",
+    description: "Frozen Prenium Nectar Boys • +PV",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371631716-c632675c-103c-4cd8-b7bc-3aa7d18febff.mp4"],
     options: [
       { name: "5g", price: 60 },
       { name: "10g", price: 100 }
@@ -2355,11 +2391,11 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: "prod_frozen_no_farm",
-    name: "Frozen no farm 🏭🥶",
+    name: "FROZEN NO FARM🥶",
     category: "FROZEN🥶",
-    description: "Frozen no farm • +PV",
+    description: "Frozen No Farm • +PV",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371689379-8d5df4b0-5be2-4f63-9259-2601c6e33826.mp4"],
     options: [
       { name: "2g", price: 30 },
       { name: "10g", price: 120 }
@@ -2367,11 +2403,11 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: "prod_dry_shift",
-    name: "DRY shift ⚡️",
-    category: "DRY🍫",
-    description: "DRY shift • +PV",
+    name: "DRY SHIFT🍸",
+    category: "DRY🍸",
+    description: "Dry Shift • +PV",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371734470-476bb221-a32f-46a6-bb93-3d97da060464.mp4"],
     options: [
       { name: "5g", price: 30 },
       { name: "10g", price: 60 },
@@ -2382,11 +2418,11 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: "prod_jaune_mousseux",
-    name: "Jaune mousseux prenium 🧽",
+    name: "JAUNE MOUSSEUX PRENIUM🧽",
     category: "JAUNE🧽",
-    description: "Jaune mousseux premium • +PV",
+    description: "Jaune Mousseux Prenium • +PV",
     isNew: true,
-    mediaUrls: [BRAND_LOGO],
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797371777021-13d56542-24fa-4a05-bcd0-a2431ae0af09.mp4"],
     options: [
       { name: "4,5g", price: 20 },
       { name: "10g", price: 50 },
@@ -2404,7 +2440,7 @@ const INITIAL_REVIEWS = [
     stars: 5,
     date: "Aujourd'hui",
     comment: "Parfait comme d'habitude ! Ainsi que le service 👌",
-    productName: "Cali Espagnol 🇪🇸",
+    productName: "CALI ESPAGNOL🇪🇸",
     verified: true
   },
   {
@@ -2412,8 +2448,8 @@ const INITIAL_REVIEWS = [
     author: "@membre_club",
     stars: 5,
     date: "Hier",
-    comment: "Filtrer x3 90u Cherry Runtz au top, bien servi et rapide.",
-    productName: "Filtrer x3 90u cherry runtz 🍒",
+    comment: "Filtré x3 90u Cherry Runtz au top, bien servi et rapide.",
+    productName: "FILTRÉ X3 90u CHERRY RUNTZ🍒",
     verified: true
   },
   {
@@ -2422,7 +2458,7 @@ const INITIAL_REVIEWS = [
     stars: 5,
     date: "Il y a 3 jours",
     comment: "Static room us label rose incroyable, toujours carré merci à vous.",
-    productName: "Static room us 🇺🇸",
+    productName: "STATIC ROOM US LABEL ROSE🌸",
     verified: true
   }
 ];
@@ -2643,7 +2679,6 @@ function renderStorySlide() {
   const prod = storyItems[storyIndex];
   if (!prod) return closeStoryViewer();
 
-  // Barres de progression en haut
   const barsBox = document.getElementById("storyProgressBars");
   barsBox.innerHTML = "";
   storyItems.forEach((_, idx) => {
@@ -2653,7 +2688,6 @@ function renderStorySlide() {
     barsBox.appendChild(seg);
   });
 
-  // Vidéo ou Image du produit
   const mediaContainer = document.getElementById("storyMediaContainer");
   const media = (prod.mediaUrls && prod.mediaUrls[0]) || BRAND_LOGO;
   const isVid = media.match(/\.(mp4|webm|mov)/i);
@@ -2661,18 +2695,16 @@ function renderStorySlide() {
     ? `<video class="story-bg-media" src="${media}" autoplay loop muted playsinline webkit-playsinline></video>`
     : `<img class="story-bg-media" src="${media}" alt="${prod.name}">`;
 
-  // Infos produit
   const firstOpt = prod.options && prod.options.length ? prod.options[0] : { name: "1g", price: 0 };
   document.getElementById("storyCounterText").textContent = `${storyIndex + 1} / ${storyItems.length}`;
   document.getElementById("storyProdCat").textContent = prod.category;
   document.getElementById("storyProdTitle").textContent = prod.name;
   document.getElementById("storyProdPrice").textContent = `Dès ${formatMoney(firstOpt.price)} • ${firstOpt.name}`;
 
-  // Progression automatique (6 secondes par story)
   storyProgressVal = 0;
   const currentFill = document.getElementById(`storyFill_${storyIndex}`);
   storyTimer = setInterval(() => {
-    storyProgressVal += 100 / 60; // 60 ticks de 100ms = 6s
+    storyProgressVal += 100 / 60;
     if (currentFill) currentFill.style.width = Math.min(100, storyProgressVal) + "%";
     if (storyProgressVal >= 100) {
       nextStorySlide();
@@ -2715,7 +2747,6 @@ document.getElementById("storyNextZone").onclick = () => {
   nextStorySlide();
 };
 
-// Bouton "Ajouter au panier" dans la story
 document.getElementById("storyAddCartBtn").onclick = () => {
   const prod = storyItems[storyIndex];
   if (!prod) return;
