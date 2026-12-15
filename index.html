@@ -89,7 +89,7 @@ body[data-theme="lagune"] {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
-input, textarea { user-select: text; }
+input, textarea, select { user-select: text; }
 
 html, body {
   margin: 0;
@@ -338,19 +338,23 @@ html, body {
   min-width: 0;
 }
 .brand-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
   background: var(--bg-elevated);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border-active);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 14px;
-  color: #fff;
   flex-shrink: 0;
   overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+.brand-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .brand-info { min-width: 0; }
 .brand-title {
@@ -532,6 +536,7 @@ html, body {
   gap: 14px;
   margin-bottom: 16px;
   overflow-x: auto;
+  padding: 2px 0;
 }
 .story-item {
   display: flex;
@@ -539,21 +544,23 @@ html, body {
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 .story-ring {
-  width: 58px;
-  height: 58px;
+  position: relative;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  padding: 2px;
-  background: linear-gradient(135deg, var(--accent), rgba(255,255,255,0.25));
+  padding: 2.5px;
+  background: linear-gradient(135deg, var(--accent), #fbbf24, rgba(255,255,255,0.3));
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.2s;
 }
 .story-item.active .story-ring {
-  box-shadow: 0 0 16px var(--accent);
-  transform: scale(1.04);
+  box-shadow: 0 0 18px var(--accent);
+  transform: scale(1.05);
 }
 .story-inner {
   width: 100%;
@@ -564,11 +571,38 @@ html, body {
   align-items: center;
   justify-content: center;
   color: var(--accent);
+  overflow: hidden;
+}
+.story-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story-count-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #09090b;
+  font-size: 10px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg);
 }
 .story-label {
   font-size: 11px;
   color: var(--muted);
   font-weight: 600;
+  max-width: 66px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .story-item.active .story-label {
   color: #ffffff;
@@ -799,8 +833,8 @@ html, body {
 }
 .review-stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
 .review-date { font-size: 11px; color: var(--muted); }
-.review-author { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
-.review-text { font-size: 13.5px; line-height: 1.45; margin-bottom: 10px; }
+.review-author { font-size: 12.5px; font-weight: 700; color: #fff; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.review-text { font-size: 13.5px; line-height: 1.45; margin-bottom: 10px; color: rgba(255,255,255,0.9); }
 .review-tag {
   display: inline-flex;
   align-items: center;
@@ -811,8 +845,9 @@ html, body {
 .verified-pill {
   padding: 2px 8px;
   border-radius: 6px;
-  background: rgba(255,255,255,0.08);
-  color: #fff;
+  background: rgba(52, 211, 153, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #34d399;
   font-size: 10.5px;
   font-weight: 700;
 }
@@ -889,53 +924,156 @@ html, body {
   cursor: pointer;
 }
 
-/* RÉGLAGES */
+/* =========================================
+   CARTE DE FIDÉLITÉ VIP PREMIUM
+========================================= */
 .loyalty-card {
-  background: linear-gradient(145deg, rgba(44, 41, 68, 0.85), rgba(22, 21, 35, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1b1929 0%, #0d0c14 55%, #1e1b2e 100%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 22px;
+  padding: 20px;
   margin-bottom: 14px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.loyalty-card::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background: radial-gradient(circle at 25% 25%, rgba(251, 191, 36, 0.15), transparent 45%),
+              radial-gradient(circle at 80% 75%, var(--accent-soft), transparent 50%);
+  pointer-events: none;
+}
+.loyalty-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.07) 50%, transparent 65%);
+  background-size: 220% 100%;
+  animation: cardShimmer 6s infinite linear;
+  pointer-events: none;
+}
+@keyframes cardShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 .loyalty-top {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 .loyalty-brand {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-weight: 800;
-  font-size: 14px;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
 }
-.loyalty-badge {
+.loyalty-logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+.loyalty-tier-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(251, 191, 36, 0.08));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fbbf24;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.loyalty-mid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.emv-chip {
+  width: 38px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.3);
+}
+.emv-chip::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(120, 53, 15, 0.45);
+  border-radius: 3px;
+}
+.loyalty-serial {
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 700;
+}
+.loyalty-progress-wrap {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 16px;
+}
+.loyalty-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.loyalty-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.loyalty-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fbbf24, var(--accent));
+  transition: width 0.4s ease;
 }
 .loyalty-bottom {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
 }
-.l-label { font-size: 9.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-.l-val { font-size: 16px; font-weight: 800; margin-top: 3px; }
+.l-label { font-size: 9px; font-weight: 800; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; }
+.l-val { font-size: 15px; font-weight: 800; margin-top: 2px; color: #fff; }
 .qr-toggle-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid var(--border);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
 }
+
 .ref-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
 .ref-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .ref-btn {
@@ -1232,6 +1370,7 @@ html, body {
   font-size: 14px;
   outline: none;
   margin-bottom: 10px;
+  font-family: inherit;
 }
 .field-input:focus { border-color: var(--border-active); }
 
@@ -1263,6 +1402,49 @@ html, body {
 }
 .pin-key:active { background: var(--accent-soft); }
 
+/* ONGLETS INTERNES ADMIN */
+.admin-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--bg);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.admin-tab-btn {
+  height: 36px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-tab-btn.active {
+  background: var(--accent-soft);
+  color: #fff;
+  border: 1px solid var(--border-active);
+}
+.story-toggle-pill {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.story-toggle-pill.active {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fbbf24;
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -1287,12 +1469,12 @@ html, body {
 </head>
 <body data-theme="nocturne">
 
-<div class="ambient-bg"></div>
+<div class="ambient-bg" id="ambientBg"></div>
 <div class="ambient-vignette"></div>
 
 <!-- 1. ÉCRAN SPLASH (GLISSER POUR ENTRER) -->
 <div id="splash-screen">
-  <img class="splash-bg-img" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="COFFEE FARM 42-43">
+  <img class="splash-bg-img" id="splashBgImg" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="COFFEE FARM 42-43">
   <div class="splash-gradient"></div>
   <div class="splash-content">
     <h1 class="splash-title">COFFEE FARM 42-43</h1>
@@ -1334,11 +1516,13 @@ html, body {
 <!-- 3. APPLICATION PRINCIPALE -->
 <div class="app">
 
-  <!-- HEADER STICKY -->
+  <!-- HEADER STICKY AVEC LOGO -->
   <header class="top-header">
     <div class="header-row">
       <div class="brand-left">
-        <div class="brand-avatar">CF</div>
+        <div class="brand-avatar">
+          <img id="headerLogoImg" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="Logo COFFEE FARM 42-43">
+        </div>
         <div class="brand-info">
           <div class="brand-title">COFFEE FARM 42-43</div>
           <div class="brand-greeting" id="headerGreeting">Bonjour, Client</div>
@@ -1386,18 +1570,7 @@ html, body {
 
   <!-- VUE 1 : MENU / CATALOGUE -->
   <section id="view-menu" class="view active">
-    <div class="stories-row" id="storiesRow">
-      <div class="story-item" id="storyNewBtn">
-        <div class="story-ring">
-          <div class="story-inner">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
-            </svg>
-          </div>
-        </div>
-        <span class="story-label">Nouveautés</span>
-      </div>
-    </div>
+    <div class="stories-row" id="storiesRow"></div>
 
     <div id="productsGrid" class="products-grid"></div>
 
@@ -1437,38 +1610,9 @@ html, body {
 
   <!-- VUE 4 : AVIS -->
   <section id="view-reviews" class="view">
-    <h2 class="section-header-title">Avis</h2>
-    <p class="reviews-note">Les avis sont réservés aux produits d'une commande terminée. Dès qu'une commande est validée, le produit apparaît ici.</p>
-
-    <div class="review-card">
-      <div class="review-top">
-        <span class="review-stars">★★★★★</span>
-        <span class="review-date">Aujourd'hui</span>
-      </div>
-      <div class="review-author">@client_42</div>
-      <div class="review-text">Parfait comme d'habitude ! Ainsi que le service 👌</div>
-      <div class="review-tag"><span>Cali Espagnol 🇪🇸</span> <span class="verified-pill">Achat vérifié</span></div>
-    </div>
-
-    <div class="review-card">
-      <div class="review-top">
-        <span class="review-stars">★★★★★</span>
-        <span class="review-date">Hier</span>
-      </div>
-      <div class="review-author">@membre_club</div>
-      <div class="review-text">Filtrer x3 90u Cherry Runtz au top, bien servi et rapide.</div>
-      <div class="review-tag"><span>Filtrer x3 90u cherry runtz 🍒</span> <span class="verified-pill">Achat vérifié</span></div>
-    </div>
-
-    <div class="review-card">
-      <div class="review-top">
-        <span class="review-stars">★★★★★</span>
-        <span class="review-date">Il y a 3 jours</span>
-      </div>
-      <div class="review-author">@habitué_43</div>
-      <div class="review-text">Static room US label rose incroyable, toujours carré merci à vous.</div>
-      <div class="review-tag"><span>Static room us 🇺🇸</span> <span class="verified-pill">Achat vérifié</span></div>
-    </div>
+    <h2 class="section-header-title">Avis Clients</h2>
+    <p class="reviews-note">Retours authentiques de nos membres après validation de leurs commandes.</p>
+    <div id="reviewsListContainer"></div>
   </section>
 
   <!-- VUE 5 : INFOS -->
@@ -1531,23 +1675,43 @@ html, body {
   <section id="view-settings" class="view">
     <h2 class="section-header-title">Réglages</h2>
 
+    <!-- CARTE DE FIDÉLITÉ VIP -->
     <div class="loyalty-card" id="loyaltyCardBox">
       <div id="loyaltyFront">
         <div class="loyalty-top">
           <div class="loyalty-brand">
-            <span style="width:26px; height:26px; border-radius:8px; background:rgba(255,255,255,0.1); display:inline-flex; align-items:center; justify-content:center; font-size:11px;">CF</span>
-            <span>COFFEE FARM 42-43</span>
+            <img id="loyaltyLogoImg" class="loyalty-logo-img" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="Logo">
+            <div>
+              <div>COFFEE FARM 42-43</div>
+              <div style="font-size:9.5px; color:var(--muted); font-weight:600; letter-spacing:0.06em;">SOCIAL CLUB PRIVÉ</div>
+            </div>
           </div>
-          <span class="loyalty-badge">CARTE DE FIDÉLITÉ</span>
+          <span class="loyalty-tier-pill" id="loyaltyTierBadge">MEMBRE VIP</span>
         </div>
+
+        <div class="loyalty-mid">
+          <div class="emv-chip"></div>
+          <div class="loyalty-serial" id="loyaltySerial">CF42 • 8842 • 0019</div>
+        </div>
+
+        <div class="loyalty-progress-wrap">
+          <div class="loyalty-progress-head">
+            <span id="loyaltyPointsLabel">0 / 100 PTS FIDÉLITÉ</span>
+            <span style="color:#fbbf24;">PROCHAIN PALIER : -10%</span>
+          </div>
+          <div class="loyalty-bar-track">
+            <div class="loyalty-bar-fill" id="loyaltyBarFill" style="width: 15%;"></div>
+          </div>
+        </div>
+
         <div class="loyalty-bottom">
           <div>
-            <div class="l-label">MEMBRE</div>
+            <div class="l-label">TITULAIRE</div>
             <div class="l-val" id="loyaltyMemberName">Client</div>
           </div>
           <div>
-            <div class="l-label">CRÉDIT DISPONIBLE</div>
-            <div class="l-val" id="loyaltyCredit">0,00 €</div>
+            <div class="l-label">Cagnotte</div>
+            <div class="l-val" id="loyaltyCredit" style="color:#fbbf24;">0,00 €</div>
           </div>
           <button id="toggleQrBtn" class="qr-toggle-btn" aria-label="QR Code">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1560,8 +1724,8 @@ html, body {
         </div>
       </div>
 
-      <div id="loyaltyBack" style="display:none; text-align:center; padding:8px 0;">
-        <div class="card-kicker">PARRAINER UN AMI</div>
+      <div id="loyaltyBack" style="display:none; text-align:center; padding:8px 0; position:relative; z-index:2;">
+        <div class="card-kicker" style="color:#fbbf24;">PASS PARRAINAGE VIP</div>
         <div style="font-size:13px; font-weight:700; margin-bottom:10px;">À scanner pour rejoindre Coffee Farm</div>
         <div style="display:inline-block; background:#fff; padding:10px; border-radius:14px; margin-bottom:10px;">
           <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https://t.me/farms422" alt="QR Code" style="display:block; width:120px; height:120px;">
@@ -1779,29 +1943,91 @@ html, body {
 <div id="adminDashSheet" class="bottom-sheet">
   <button id="closeAdminDashBtn" class="sheet-close">×</button>
   <div class="sheet-pad">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="font-size:18px; font-weight:800; margin:0;">Gestion Catalogue</h2>
-      <button id="newProdBtn" class="pill-action-btn" style="height:34px; font-size:12px;">+ Nouveau</button>
+    <h2 style="font-size:18px; font-weight:800; margin:0 0 12px;">Panneau Admin</h2>
+
+    <!-- ONGLETS ADMIN -->
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" data-admintab="products">📦 Produits & Story</button>
+      <button class="admin-tab-btn" data-admintab="reviews">⭐ Avis Clients</button>
+      <button class="admin-tab-btn" data-admintab="branding">🖼️ Logo</button>
     </div>
 
-    <div id="adminForm" class="glass-card" style="display:none;">
-      <h4 id="adminFormTitle" style="margin:0 0 10px; font-size:14px;">Produit</h4>
-      <input type="text" id="fTitle" class="field-input" placeholder="Nom du produit">
-      <input type="text" id="fCat" class="field-input" placeholder="Catégorie (ex: CALI 🍀)">
-      <textarea id="fDesc" class="field-input" rows="2" placeholder="Description"></textarea>
-      <input type="text" id="fMedia" class="field-input" placeholder="URL(s) vidéo/image séparées par virgule">
-      <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:10px; cursor:pointer;">
-        <input type="checkbox" id="fIsNew" checked> Afficher dans Nouveautés
-      </label>
-      <div id="fOptionsList"></div>
-      <button type="button" id="addOptRowBtn" class="pill-action-btn" style="width:100%; margin-bottom:10px;">+ Ajouter un grammage / prix</button>
-      <div style="display:flex; gap:8px;">
-        <button id="saveProdBtn" class="primary-btn" style="margin-top:0;">Enregistrer</button>
-        <button id="cancelProdBtn" class="pill-action-btn" style="height:48px;">Annuler</button>
+    <!-- SECTION 1 : PRODUITS & STORY NOUVEAUTÉS -->
+    <div id="adminTab-products">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span style="font-size:12px; color:var(--muted);">Touchez <strong>✨ Story</strong> pour ajouter/retirer des nouveautés</span>
+        <button id="newProdBtn" class="pill-action-btn" style="height:34px; font-size:12px;">+ Produit</button>
+      </div>
+
+      <div id="adminForm" class="glass-card" style="display:none;">
+        <h4 id="adminFormTitle" style="margin:0 0 10px; font-size:14px;">Produit</h4>
+        <input type="text" id="fTitle" class="field-input" placeholder="Nom du produit">
+        <input type="text" id="fCat" class="field-input" placeholder="Catégorie (ex: BEUH🍀)">
+        <textarea id="fDesc" class="field-input" rows="2" placeholder="Description"></textarea>
+        <input type="text" id="fMedia" class="field-input" placeholder="URL(s) vidéo/image séparées par virgule">
+        <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:10px; cursor:pointer;">
+          <input type="checkbox" id="fIsNew" checked> Afficher dans la Story Nouveautés ✨
+        </label>
+        <div id="fOptionsList"></div>
+        <button type="button" id="addOptRowBtn" class="pill-action-btn" style="width:100%; margin-bottom:10px;">+ Ajouter un grammage / prix</button>
+        <div style="display:flex; gap:8px;">
+          <button id="saveProdBtn" class="primary-btn" style="margin-top:0;">Enregistrer</button>
+          <button id="cancelProdBtn" class="pill-action-btn" style="height:48px;">Annuler</button>
+        </div>
+      </div>
+
+      <div id="adminProdList"></div>
+    </div>
+
+    <!-- SECTION 2 : GESTION DES AVIS CLIENTS -->
+    <div id="adminTab-reviews" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span style="font-size:12px; color:var(--muted);">Ajoutez ou modifiez les avis affichés</span>
+        <button id="newReviewBtn" class="pill-action-btn" style="height:34px; font-size:12px;">+ Nouvel Avis</button>
+      </div>
+
+      <div id="adminReviewForm" class="glass-card" style="display:none;">
+        <h4 id="adminReviewFormTitle" style="margin:0 0 10px; font-size:14px;">Avis Client</h4>
+        <input type="text" id="rAuthor" class="field-input" placeholder="Nom / Pseudo du client (ex: @lucas_42)">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <select id="rStars" class="field-input">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+            <option value="2">★★☆☆☆ (2/5)</option>
+            <option value="1">★☆☆☆☆ (1/5)</option>
+          </select>
+          <input type="text" id="rDate" class="field-input" placeholder="Date (ex: Aujourd'hui)">
+        </div>
+        <input type="text" id="rProduct" class="field-input" placeholder="Produit acheté (ex: Cali espagnol 🇪🇸)">
+        <textarea id="rComment" class="field-input" rows="3" placeholder="Commentaire du client..."></textarea>
+        <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:12px; cursor:pointer;">
+          <input type="checkbox" id="rVerified" checked> Badge « Achat vérifié »
+        </label>
+        <div style="display:flex; gap:8px;">
+          <button id="saveReviewBtn" class="primary-btn" style="margin-top:0;">Enregistrer l'avis</button>
+          <button id="cancelReviewBtn" class="pill-action-btn" style="height:48px;">Annuler</button>
+        </div>
+      </div>
+
+      <div id="adminReviewsList"></div>
+    </div>
+
+    <!-- SECTION 3 : PERSONNALISATION DU LOGO -->
+    <div id="adminTab-branding" style="display:none;">
+      <div class="glass-card">
+        <div class="card-kicker">LOGO DE LA BOUTIQUE</div>
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          <img id="adminLogoPreview" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="Aperçu Logo" style="width:60px; height:60px; border-radius:16px; object-fit:cover; border:1px solid var(--border-active);">
+          <div style="font-size:12px; color:var(--muted); line-height:1.4;">
+            Ce logo s'affiche en haut de la boutique, sur la carte de fidélité VIP et par défaut sur les fiches produits.
+          </div>
+        </div>
+        <input type="text" id="fBrandLogoUrl" class="field-input" placeholder="Lien URL de votre logo (https://...)">
+        <button id="saveBrandLogoBtn" class="primary-btn" style="margin-top:4px;">Appliquer le logo</button>
       </div>
     </div>
 
-    <div id="adminProdList"></div>
   </div>
 </div>
 
@@ -1823,10 +2049,26 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const DEFAULT_LOGO = "https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg";
+let BRAND_LOGO = localStorage.getItem("cf42_brand_logo") || "https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg";
 const MENU_VERSION = "v2_nouveau_menu_2026";
 
-// NOUVEAU MENU COMPLET (TOUS MARQUÉS NOUVEAUTÉ)
+function applyBrandLogo(url) {
+  BRAND_LOGO = url || "https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg";
+  localStorage.setItem("cf42_brand_logo", BRAND_LOGO);
+  const headerImg = document.getElementById("headerLogoImg");
+  const loyaltyImg = document.getElementById("loyaltyLogoImg");
+  const previewImg = document.getElementById("adminLogoPreview");
+  const splashImg = document.getElementById("splashBgImg");
+  const ambientBg = document.getElementById("ambientBg");
+  if (headerImg) headerImg.src = BRAND_LOGO;
+  if (loyaltyImg) loyaltyImg.src = BRAND_LOGO;
+  if (previewImg) previewImg.src = BRAND_LOGO;
+  if (splashImg) splashImg.src = BRAND_LOGO;
+  if (ambientBg) ambientBg.style.backgroundImage = `url('${BRAND_LOGO}')`;
+}
+applyBrandLogo(BRAND_LOGO);
+
+// MENU INITIAL
 const INITIAL_PRODUCTS = [
   {
     id: "prod_cali_espagnol",
@@ -1834,7 +2076,7 @@ const INITIAL_PRODUCTS = [
     category: "BEUH🍀",
     description: "Cali espagnol sélection • +PV pour plus d'infos",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "3,5g", price: 20 },
       { name: "10g", price: 60 },
@@ -1849,7 +2091,7 @@ const INITIAL_PRODUCTS = [
     category: "FILTRER🍫",
     description: "Vvs Tanger • +PV",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "1g", price: 20 },
       { name: "10g", price: 180 }
@@ -1861,7 +2103,7 @@ const INITIAL_PRODUCTS = [
     category: "FILTRER🍫",
     description: "Filtrer x3 90u Cherry Runtz",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "5g", price: 40 },
       { name: "10g", price: 80 },
@@ -1875,7 +2117,7 @@ const INITIAL_PRODUCTS = [
     category: "STATIC⚡️",
     description: "Label rose 🌸",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "1g", price: 50 },
       { name: "10g", price: 400 }
@@ -1887,7 +2129,7 @@ const INITIAL_PRODUCTS = [
     category: "STATIC⚡️",
     description: "Strain : Lemon cane, Tropicana Runtz, Gush mintz • +PV",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "1g", price: 30 },
       { name: "5g", price: 130 },
@@ -1900,7 +2142,7 @@ const INITIAL_PRODUCTS = [
     category: "BEUH🍀",
     description: "Provenance Californie USA • +PV",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "2g", price: 20 },
       { name: "10g", price: 100 }
@@ -1912,7 +2154,7 @@ const INITIAL_PRODUCTS = [
     category: "FROZEN🥶",
     description: "Nectar boys • +PV",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "5g", price: 60 },
       { name: "10g", price: 100 }
@@ -1924,7 +2166,7 @@ const INITIAL_PRODUCTS = [
     category: "FROZEN🥶",
     description: "Frozen no farm • +PV",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "2g", price: 30 },
       { name: "10g", price: 120 }
@@ -1936,7 +2178,7 @@ const INITIAL_PRODUCTS = [
     category: "DRY🍫",
     description: "DRY shift • +PV",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "5g", price: 30 },
       { name: "10g", price: 60 },
@@ -1951,7 +2193,7 @@ const INITIAL_PRODUCTS = [
     category: "JAUNE🧽",
     description: "Jaune mousseux premium • +PV",
     isNew: true,
-    mediaUrls: [DEFAULT_LOGO],
+    mediaUrls: [BRAND_LOGO],
     options: [
       { name: "4,5g", price: 20 },
       { name: "10g", price: 50 },
@@ -1962,12 +2204,39 @@ const INITIAL_PRODUCTS = [
   }
 ];
 
-// EXCLUSIONS EXPLICITES DE LA SECTION NOUVEAUTÉS
-const EXCLUDED_FROM_NEW = ["stiky fingers", "sticky fingers", "double static", "coke"];
+// AVIS CLIENTS INITIAUX
+const INITIAL_REVIEWS = [
+  {
+    id: "rev_1",
+    author: "@client_42",
+    stars: 5,
+    date: "Aujourd'hui",
+    comment: "Parfait comme d'habitude ! Ainsi que le service 👌",
+    productName: "Cali Espagnol 🇪🇸",
+    verified: true
+  },
+  {
+    id: "rev_2",
+    author: "@membre_club",
+    stars: 5,
+    date: "Hier",
+    comment: "Filtrer x3 90u Cherry Runtz au top, bien servi et rapide.",
+    productName: "Filtrer x3 90u cherry runtz 🍒",
+    verified: true
+  },
+  {
+    id: "rev_3",
+    author: "@habitué_43",
+    stars: 5,
+    date: "Il y a 3 jours",
+    comment: "Static room us label rose incroyable, toujours carré merci à vous.",
+    productName: "Static room us 🇺🇸",
+    verified: true
+  }
+];
+
 function isProductNew(prod) {
-  const n = (prod.name || "").toLowerCase();
-  if (EXCLUDED_FROM_NEW.some(ex => n.includes(ex))) return false;
-  return prod.isNew !== false;
+  return prod.isNew === true;
 }
 
 // TELEGRAM INIT
@@ -1986,6 +2255,10 @@ document.getElementById("headerGreeting").textContent = `Bonjour, ${fullName} ${
 document.getElementById("loyaltyMemberName").textContent = fullName;
 document.getElementById("setUsername").textContent = userHandle || "—";
 document.getElementById("setUserId").textContent = user && user.id ? String(user.id) : "—";
+
+// Numéro de carte fidélité unique basé sur l'ID Telegram
+const uidDigits = user && user.id ? String(user.id).padStart(8, "0").slice(-8) : "88420019";
+document.getElementById("loyaltySerial").textContent = `CF42 • ${uidDigits.slice(0, 4)} • ${uidDigits.slice(4, 8)}`;
 
 // EFFET SONORE DISCRET
 function playTapSound() {
@@ -2055,6 +2328,7 @@ document.getElementById("startAppBtn").onclick = () => {
 // 2. ÉTAT & DEVISES & FAVORIS
 // =========================================
 let PRODUCTS = [];
+let REVIEWS = [];
 const CURRENCY_RATES = { EUR: { symbol: "€", rate: 1 }, USD: { symbol: "$", rate: 1.09 }, GBP: { symbol: "£", rate: 0.85 }, CAD: { symbol: "CA$", rate: 1.48 } };
 
 const state = {
@@ -2086,15 +2360,23 @@ function showToast(msg) {
 }
 
 // =========================================
-// 3. CHARGEMENT FIREBASE & SYNCHRO MENU
+// 3. CHARGEMENT FIREBASE (PRODUITS, AVIS, CONFIG)
 // =========================================
-async function loadProducts() {
+async function loadAppData() {
   try {
+    // 1. Logo / Config
+    const cfgSnap = await getDocs(collection(db, "config"));
+    cfgSnap.forEach(d => {
+      if (d.id === "branding" && d.data().logoUrl) {
+        applyBrandLogo(d.data().logoUrl);
+      }
+    });
+
+    // 2. Produits
     const snap = await getDocs(collection(db, "products"));
     const localVer = localStorage.getItem("cf42_menu_ver");
 
     if (snap.empty || localVer !== MENU_VERSION) {
-      // Nettoie les anciens documents si mise à jour de version
       if (!snap.empty) {
         for (const d of snap.docs) {
           await deleteDoc(doc(db, "products", d.id));
@@ -2108,18 +2390,92 @@ async function loadProducts() {
     } else {
       PRODUCTS = snap.docs.map(d => {
         const data = d.data();
-        if (!data.mediaUrls) data.mediaUrls = data.image ? [data.image] : [DEFAULT_LOGO];
+        if (!data.mediaUrls) data.mediaUrls = data.image ? [data.image] : [BRAND_LOGO];
         return data;
       });
     }
+
+    // 3. Avis Clients
+    const revSnap = await getDocs(collection(db, "reviews"));
+    if (revSnap.empty) {
+      for (const r of INITIAL_REVIEWS) {
+        await setDoc(doc(db, "reviews", r.id), r);
+      }
+      REVIEWS = [...INITIAL_REVIEWS];
+    } else {
+      REVIEWS = revSnap.docs.map(d => d.data());
+    }
   } catch (e) {
     PRODUCTS = [...INITIAL_PRODUCTS];
+    REVIEWS = [...INITIAL_REVIEWS];
   }
+
+  renderStories();
   renderCategories();
   renderProducts();
+  renderReviews();
   renderOrders();
+  updateLoyaltyProgress();
 }
-loadProducts();
+loadAppData();
+
+// =========================================
+// 4. STORIES NOUVEAUTÉS DYNAMIQUES
+// =========================================
+function renderStories() {
+  const row = document.getElementById("storiesRow");
+  row.innerHTML = "";
+  const newProds = PRODUCTS.filter(p => isProductNew(p));
+
+  // Bulle principale "Nouveautés"
+  const mainStory = document.createElement("div");
+  mainStory.className = "story-item" + (state.onlyNew ? " active" : "");
+  mainStory.id = "storyNewBtn";
+  mainStory.innerHTML = `
+    <div class="story-ring">
+      <div class="story-inner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+        </svg>
+      </div>
+      <span class="story-count-badge">${newProds.length}</span>
+    </div>
+    <span class="story-label">Nouveautés</span>
+  `;
+  mainStory.onclick = () => {
+    playTapSound();
+    state.onlyNew = !state.onlyNew;
+    state.category = "Tout";
+    state.onlyFavorites = false;
+    document.getElementById("toggleFavFilterBtn").classList.remove("active");
+    renderStories();
+    renderCategories();
+    renderProducts();
+    showToast(state.onlyNew ? `Nouveautés (${newProds.length}) ✨` : "Tout le catalogue");
+  };
+  row.appendChild(mainStory);
+
+  // Bulles rapides des produits en story Nouveautés
+  newProds.forEach(prod => {
+    const media = (prod.mediaUrls && prod.mediaUrls[0]) || BRAND_LOGO;
+    const isVid = media.match(/\.(mp4|webm|mov)/i);
+    const item = document.createElement("div");
+    item.className = "story-item";
+    item.innerHTML = `
+      <div class="story-ring">
+        <div class="story-inner">
+          ${isVid ? `<img src="${BRAND_LOGO}" alt="${prod.name}">` : `<img src="${media}" alt="${prod.name}">`}
+        </div>
+      </div>
+      <span class="story-label">${prod.name}</span>
+    `;
+    item.onclick = () => {
+      playTapSound();
+      openProductModal(prod);
+    };
+    row.appendChild(item);
+  });
+}
 
 function renderCategories() {
   const bar = document.getElementById("categoryBar");
@@ -2136,7 +2492,7 @@ function renderCategories() {
       playTapSound();
       state.category = cat;
       state.onlyNew = false;
-      document.getElementById("storyNewBtn").classList.remove("active");
+      renderStories();
       renderCategories();
       renderProducts();
     };
@@ -2176,7 +2532,7 @@ function renderProducts() {
 
   list.forEach(prod => {
     const firstOpt = prod.options && prod.options.length ? prod.options[0] : { name: "1g", price: 0 };
-    const media = prod.mediaUrls[0] || DEFAULT_LOGO;
+    const media = prod.mediaUrls[0] || BRAND_LOGO;
     const isVid = media.match(/\.(mp4|webm|mov)/i);
     const isLiked = state.favorites.includes(prod.id);
     const showNewTag = isProductNew(prod);
@@ -2214,6 +2570,34 @@ function renderProducts() {
   });
 }
 
+function renderReviews() {
+  const container = document.getElementById("reviewsListContainer");
+  container.innerHTML = "";
+  if (REVIEWS.length === 0) {
+    container.innerHTML = `<div class="empty-state-center"><h3>Aucun avis</h3><p>Les avis apparaîtront ici.</p></div>`;
+    return;
+  }
+  REVIEWS.forEach(rev => {
+    const count = Math.min(5, Math.max(1, Number(rev.stars) || 5));
+    const starsStr = "★".repeat(count) + "☆".repeat(5 - count);
+    const card = document.createElement("div");
+    card.className = "review-card";
+    card.innerHTML = `
+      <div class="review-top">
+        <span class="review-stars">${starsStr}</span>
+        <span class="review-date">${rev.date || "Récent"}</span>
+      </div>
+      <div class="review-author">${rev.author || "@client"}</div>
+      <div class="review-text">${rev.comment || ""}</div>
+      <div class="review-tag">
+        <span>${rev.productName || "Sélection Boutique"}</span>
+        ${rev.verified !== false ? `<span class="verified-pill">✓ Achat vérifié</span>` : ``}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
 function toggleFavorite(id) {
   if (state.favorites.includes(id)) {
     state.favorites = state.favorites.filter(x => x !== id);
@@ -2226,7 +2610,7 @@ function toggleFavorite(id) {
   renderProducts();
 }
 
-// FILTRE FAVORIS HEADER & RECHERCHE & TRI & NOUVEAUTÉS
+// FILTRE FAVORIS HEADER & RECHERCHE & TRI
 document.getElementById("toggleFavFilterBtn").onclick = function () {
   playTapSound();
   state.onlyFavorites = !state.onlyFavorites;
@@ -2262,24 +2646,12 @@ document.querySelectorAll(".sort-chip").forEach(chip => {
     chip.classList.add("active");
     state.sort = chip.dataset.sort;
     state.onlyNew = state.sort === "newest";
-    document.getElementById("storyNewBtn").classList.toggle("active", state.onlyNew);
     document.getElementById("sortDropdown").classList.remove("open");
     document.getElementById("sortToggleBtn").classList.remove("active");
+    renderStories();
     renderProducts();
   };
 });
-
-document.getElementById("storyNewBtn").onclick = function () {
-  playTapSound();
-  state.onlyNew = !state.onlyNew;
-  state.category = "Tout";
-  state.onlyFavorites = false;
-  document.getElementById("toggleFavFilterBtn").classList.remove("active");
-  this.classList.toggle("active", state.onlyNew);
-  renderCategories();
-  renderProducts();
-  showToast(state.onlyNew ? "Nouveautés affichées ✨" : "Tout le catalogue");
-};
 
 document.getElementById("resetFiltersBtn").onclick = () => {
   state.category = "Tout";
@@ -2290,13 +2662,13 @@ document.getElementById("resetFiltersBtn").onclick = () => {
   searchInput.value = "";
   clearSearchBtn.style.display = "none";
   document.getElementById("toggleFavFilterBtn").classList.remove("active");
-  document.getElementById("storyNewBtn").classList.remove("active");
+  renderStories();
   renderCategories();
   renderProducts();
 };
 
 // =========================================
-// 4. MODALE PRODUIT & SLIDER MULTI-MÉDIAS
+// 5. MODALE PRODUIT & SLIDER MULTI-MÉDIAS
 // =========================================
 function openProductModal(prod) {
   state.selectedProduct = prod;
@@ -2365,7 +2737,7 @@ document.getElementById("confirmAddCartBtn").onclick = () => {
   const prod = state.selectedProduct;
   const opt = prod.options[state.selectedOptionIdx];
   const key = prod.id + "::" + opt.name;
-  const media = prod.mediaUrls[0] || DEFAULT_LOGO;
+  const media = prod.mediaUrls[0] || BRAND_LOGO;
   if (state.cart[key]) state.cart[key].qty++;
   else state.cart[key] = { key, name: prod.name, option: opt.name, price: opt.price, media, isVid: !!media.match(/\.(mp4|webm|mov)/i), qty: 1 };
   playTapSound();
@@ -2375,7 +2747,7 @@ document.getElementById("confirmAddCartBtn").onclick = () => {
 };
 
 // =========================================
-// 5. PANIER, COMMANDES & ENVOI TG / IG
+// 6. PANIER, COMMANDES & FIDÉLITÉ
 // =========================================
 function updateCartUI() {
   const list = document.getElementById("cartList");
@@ -2434,6 +2806,15 @@ function updateCartUI() {
   document.getElementById("cartTotal").textContent = formatMoney(totalEur);
 }
 
+function updateLoyaltyProgress() {
+  const pts = Math.min(100, state.orders.length * 25);
+  const creditEur = state.orders.length * 5;
+  document.getElementById("loyaltyPointsLabel").textContent = `${pts} / 100 PTS FIDÉLITÉ`;
+  document.getElementById("loyaltyBarFill").style.width = `${Math.max(12, pts)}%`;
+  document.getElementById("loyaltyCredit").textContent = formatMoney(creditEur);
+  document.getElementById("loyaltyTierBadge").textContent = pts >= 100 ? "GOLD VIP 👑" : "MEMBRE VIP";
+}
+
 document.getElementById("openCheckoutBtn").onclick = () => {
   playTapSound();
   updateCheckoutRecap();
@@ -2487,6 +2868,7 @@ function finalizeAndBuildMessage() {
   state.orders.unshift(orderRecord);
   localStorage.setItem("cf42_orders", JSON.stringify(state.orders));
   renderOrders();
+  updateLoyaltyProgress();
 
   let msg = `🛒 NOUVELLE COMMANDE (${orderRecord.id})\n👤 Client : ${fullName}`;
   if (userHandle) msg += `\n📱 Telegram : ${userHandle}`;
@@ -2544,7 +2926,7 @@ function renderOrders() {
 }
 
 // =========================================
-// 6. RÉGLAGES
+// 7. RÉGLAGES & CARTE FIDÉLITÉ
 // =========================================
 document.getElementById("toggleQrBtn").onclick = () => {
   playTapSound();
@@ -2591,6 +2973,7 @@ document.querySelectorAll("#currencyGrid .opt-chip").forEach(btn => {
     state.currency = btn.dataset.curr;
     renderProducts();
     updateCartUI();
+    updateLoyaltyProgress();
   };
 });
 
@@ -2612,7 +2995,7 @@ document.querySelectorAll(".social-link-btn").forEach(btn => {
 });
 
 // =========================================
-// 7. NAVIGATION ONGLETS
+// 8. NAVIGATION ONGLETS
 // =========================================
 window.switchTab = function (tabName) {
   playTapSound();
@@ -2627,9 +3010,9 @@ document.querySelectorAll(".nav-item").forEach(item => {
 });
 
 // =========================================
-// 8. PANNEAU ADMIN & PIN (2004)
+// 9. PANNEAU ADMIN COMPLETS (PRODUITS, STORY, AVIS, LOGO)
 // =========================================
-let pinCode = "", editingId = null;
+let pinCode = "", editingId = null, editingReviewId = null;
 const TARGET_PIN = "2004";
 
 document.getElementById("openAdminPinBtn").onclick = () => {
@@ -2668,9 +3051,25 @@ function updatePinDots() {
   document.querySelectorAll("#pinDots .pin-dot").forEach((dot, i) => dot.classList.toggle("filled", i < pinCode.length));
 }
 
+// Changement d'onglet dans l'admin
+document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    playTapSound();
+    document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.admintab;
+    document.getElementById("adminTab-products").style.display = target === "products" ? "block" : "none";
+    document.getElementById("adminTab-reviews").style.display = target === "reviews" ? "block" : "none";
+    document.getElementById("adminTab-branding").style.display = target === "branding" ? "block" : "none";
+  };
+});
+
 function openAdminDashboard() {
   renderAdminList();
+  renderAdminReviewsList();
   document.getElementById("adminForm").style.display = "none";
+  document.getElementById("adminReviewForm").style.display = "none";
+  document.getElementById("fBrandLogoUrl").value = BRAND_LOGO;
   document.getElementById("adminDashOverlay").classList.add("open");
   document.getElementById("adminDashSheet").classList.add("open");
 }
@@ -2681,28 +3080,43 @@ function closeAdminDash() {
 document.getElementById("closeAdminDashBtn").onclick = closeAdminDash;
 document.getElementById("adminDashOverlay").onclick = closeAdminDash;
 
+// --- GESTION PRODUITS & STORY NOUVEAUTÉS ---
 function renderAdminList() {
   const box = document.getElementById("adminProdList");
   box.innerHTML = "";
   PRODUCTS.forEach(p => {
+    const inStory = isProductNew(p);
     const div = document.createElement("div");
     div.className = "glass-card";
     div.style.display = "flex";
     div.style.justifyContent = "space-between";
     div.style.alignItems = "center";
+    div.style.gap = "8px";
     div.innerHTML = `
-      <div>
-        <div style="font-weight:700; font-size:13.5px;">${p.name}</div>
-        <div style="font-size:11.5px; color:var(--muted);">${p.category} ${isProductNew(p) ? '• Nouveauté' : ''}</div>
+      <div style="min-width:0; flex:1;">
+        <div style="font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
+        <div style="font-size:11.5px; color:var(--muted);">${p.category}</div>
       </div>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button class="story-toggle-pill ${inStory ? 'active' : ''}" onclick="toggleProdStory('${p.id}')">✨ Story</button>
         <button class="pill-action-btn" style="height:32px; padding:0 10px; font-size:11.5px;" onclick="editAdminProd('${p.id}')">Éditer</button>
-        <button class="pill-action-btn" style="height:32px; padding:0 10px; font-size:11.5px; color:var(--danger);" onclick="deleteAdminProd('${p.id}')">Suppr</button>
+        <button class="pill-action-btn" style="height:32px; padding:0 10px; font-size:11.5px; color:var(--danger);" onclick="deleteAdminProd('${p.id}')">×</button>
       </div>
     `;
     box.appendChild(div);
   });
 }
+
+window.toggleProdStory = async (id) => {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  p.isNew = !isProductNew(p);
+  await setDoc(doc(db, "products", p.id), p);
+  renderAdminList();
+  renderStories();
+  renderProducts();
+  showToast(p.isNew ? "Ajouté à la story Nouveautés ✨" : "Retiré de la story Nouveautés");
+};
 
 function addOptionField(name = "", price = "") {
   const row = document.createElement("div");
@@ -2754,6 +3168,7 @@ window.deleteAdminProd = async (id) => {
   await deleteDoc(doc(db, "products", id));
   PRODUCTS = PRODUCTS.filter(p => p.id !== id);
   renderAdminList();
+  renderStories();
   renderCategories();
   renderProducts();
   showToast("Produit supprimé");
@@ -2776,7 +3191,7 @@ document.getElementById("saveProdBtn").onclick = async () => {
   });
   if (!options.length) return showToast("Ajoute au moins un prix");
 
-  const mediaUrls = mediaRaw ? mediaRaw.split(",").map(s => s.trim()).filter(Boolean) : [DEFAULT_LOGO];
+  const mediaUrls = mediaRaw ? mediaRaw.split(",").map(s => s.trim()).filter(Boolean) : [BRAND_LOGO];
   const id = editingId || ("prod_" + Date.now());
   const payload = { id, name, category, description, isNew, mediaUrls, image: mediaUrls[0], options };
 
@@ -2790,9 +3205,113 @@ document.getElementById("saveProdBtn").onclick = async () => {
 
   document.getElementById("adminForm").style.display = "none";
   renderAdminList();
+  renderStories();
   renderCategories();
   renderProducts();
   showToast("Catalogue mis à jour ✓");
+};
+
+// --- GESTION DES AVIS CLIENTS DANS L'ADMIN ---
+function renderAdminReviewsList() {
+  const box = document.getElementById("adminReviewsList");
+  box.innerHTML = "";
+  REVIEWS.forEach(r => {
+    const div = document.createElement("div");
+    div.className = "glass-card";
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div style="min-width:0; flex:1;">
+          <div style="font-weight:800; font-size:13.5px; color:#fff;">${r.author} <span style="color:var(--gold); font-size:12px;">(${r.stars}★)</span></div>
+          <div style="font-size:11.5px; color:var(--accent); margin:2px 0;">${r.productName || "Produit"} • ${r.date || ""}</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${r.comment}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-shrink:0;">
+          <button class="pill-action-btn" style="height:32px; padding:0 10px; font-size:11.5px;" onclick="editAdminReview('${r.id}')">Éditer</button>
+          <button class="pill-action-btn" style="height:32px; padding:0 10px; font-size:11.5px; color:var(--danger);" onclick="deleteAdminReview('${r.id}')">×</button>
+        </div>
+      </div>
+    `;
+    box.appendChild(div);
+  });
+}
+
+document.getElementById("newReviewBtn").onclick = () => {
+  editingReviewId = null;
+  document.getElementById("adminReviewFormTitle").textContent = "Ajouter un avis client";
+  document.getElementById("rAuthor").value = "";
+  document.getElementById("rStars").value = "5";
+  document.getElementById("rDate").value = "Aujourd'hui";
+  document.getElementById("rProduct").value = "";
+  document.getElementById("rComment").value = "";
+  document.getElementById("rVerified").checked = true;
+  document.getElementById("adminReviewForm").style.display = "block";
+};
+
+window.editAdminReview = (id) => {
+  const r = REVIEWS.find(x => x.id === id);
+  if (!r) return;
+  editingReviewId = r.id;
+  document.getElementById("adminReviewFormTitle").textContent = "Modifier l'avis client";
+  document.getElementById("rAuthor").value = r.author || "";
+  document.getElementById("rStars").value = String(r.stars || 5);
+  document.getElementById("rDate").value = r.date || "";
+  document.getElementById("rProduct").value = r.productName || "";
+  document.getElementById("rComment").value = r.comment || "";
+  document.getElementById("rVerified").checked = r.verified !== false;
+  document.getElementById("adminReviewForm").style.display = "block";
+};
+
+document.getElementById("cancelReviewBtn").onclick = () => {
+  document.getElementById("adminReviewForm").style.display = "none";
+};
+
+window.deleteAdminReview = async (id) => {
+  if (!confirm("Supprimer cet avis ?")) return;
+  await deleteDoc(doc(db, "reviews", id));
+  REVIEWS = REVIEWS.filter(r => r.id !== id);
+  renderAdminReviewsList();
+  renderReviews();
+  showToast("Avis supprimé");
+};
+
+document.getElementById("saveReviewBtn").onclick = async () => {
+  const author = document.getElementById("rAuthor").value.trim() || "@client";
+  const stars = parseInt(document.getElementById("rStars").value, 10) || 5;
+  const date = document.getElementById("rDate").value.trim() || "Aujourd'hui";
+  const productName = document.getElementById("rProduct").value.trim() || "Sélection Boutique";
+  const comment = document.getElementById("rComment").value.trim();
+  const verified = document.getElementById("rVerified").checked;
+
+  if (!comment) return showToast("Écris un commentaire");
+
+  const id = editingReviewId || ("rev_" + Date.now());
+  const payload = { id, author, stars, date, productName, comment, verified };
+
+  await setDoc(doc(db, "reviews", id), payload);
+  if (editingReviewId) {
+    const idx = REVIEWS.findIndex(x => x.id === editingReviewId);
+    if (idx !== -1) REVIEWS[idx] = payload;
+  } else {
+    REVIEWS.unshift(payload);
+  }
+
+  document.getElementById("adminReviewForm").style.display = "none";
+  renderAdminReviewsList();
+  renderReviews();
+  showToast("Avis enregistré ✓");
+};
+
+// --- GESTION DU LOGO DANS L'ADMIN ---
+document.getElementById("saveBrandLogoBtn").onclick = async () => {
+  const url = document.getElementById("fBrandLogoUrl").value.trim();
+  if (!url) return showToast("Indique une URL d'image valide");
+  applyBrandLogo(url);
+  try {
+    await setDoc(doc(db, "config", "branding"), { logoUrl: url });
+  } catch (e) {}
+  renderStories();
+  renderProducts();
+  showToast("Logo mis à jour ✓");
 };
 </script>
 </body>
