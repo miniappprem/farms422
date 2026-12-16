@@ -2039,7 +2039,7 @@ html, body {
         <img id="storyViewerLogo" class="story-author-avatar" src="https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg" alt="Logo">
         <div>
           <div style="font-size:13px; font-weight:800; color:#fff;">Nouveautés • COFFEE FARM</div>
-          <div id="storyCounterText" style="font-size:11px; color:rgba(255,255,255,0.75);">1 / 13</div>
+          <div id="storyCounterText" style="font-size:11px; color:rgba(255,255,255,0.75);">1 / 14</div>
         </div>
       </div>
       <button id="closeStoryViewerBtn" class="story-close-btn">×</button>
@@ -2246,7 +2246,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 let BRAND_LOGO = localStorage.getItem("cf42_brand_logo") || "https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg";
-const MENU_VERSION = "v3_menu_videos_2026";
+const MENU_VERSION = "v4_menu_videos_2026";
 
 function applyBrandLogo(url) {
   BRAND_LOGO = url || "https://raw.githubusercontent.com/miniappprem/image/fdd11d1c4613122dad41974fed85d1d8bd49460c/IMG_1032.jpeg";
@@ -2263,6 +2263,18 @@ applyBrandLogo(BRAND_LOGO);
 
 // NOUVEAU MENU COMPLET AVEC VIDÉOS
 const INITIAL_PRODUCTS = [
+  {
+    id: "prod_colombienne",
+    name: "COLOMBIENNE🇨🇴",
+    category: "COLOMBIENNE🇨🇴",
+    description: "+ PV",
+    isNew: true,
+    mediaUrls: ["https://www.image2url.com/r2/default/videos/1797452697068-d1092d9d-7e12-4b3c-aad8-c4feb9bb20c3.mp4"],
+    options: [
+      { name: "1g", price: 50 },
+      { name: "5g", price: 220 }
+    ]
+  },
   {
     id: "prod_tazz",
     name: "TAZZ💊",
@@ -2591,17 +2603,21 @@ function showToast(msg) {
 // =========================================
 async function loadAppData() {
   try {
+    let remoteMenuVer = null;
     const cfgSnap = await getDocs(collection(db, "config"));
     cfgSnap.forEach(d => {
       if (d.id === "branding" && d.data().logoUrl) {
         applyBrandLogo(d.data().logoUrl);
       }
+      if (d.id === "menu_meta" && d.data().version) {
+        remoteMenuVer = d.data().version;
+      }
     });
 
     const snap = await getDocs(collection(db, "products"));
-    const localVer = localStorage.getItem("cf42_menu_ver");
 
-    if (snap.empty || localVer !== MENU_VERSION) {
+    // Réinitialise uniquement si Firestore est vide OU si MENU_VERSION a changé côté serveur
+    if (snap.empty || remoteMenuVer !== MENU_VERSION) {
       if (!snap.empty) {
         for (const d of snap.docs) {
           await deleteDoc(doc(db, "products", d.id));
@@ -2610,7 +2626,7 @@ async function loadAppData() {
       for (const p of INITIAL_PRODUCTS) {
         await setDoc(doc(db, "products", p.id), p);
       }
-      localStorage.setItem("cf42_menu_ver", MENU_VERSION);
+      await setDoc(doc(db, "config", "menu_meta"), { version: MENU_VERSION });
       PRODUCTS = [...INITIAL_PRODUCTS];
     } else {
       PRODUCTS = snap.docs.map(d => {
@@ -2630,6 +2646,7 @@ async function loadAppData() {
       REVIEWS = revSnap.docs.map(d => d.data());
     }
   } catch (e) {
+    console.error("Erreur Firebase :", e);
     PRODUCTS = [...INITIAL_PRODUCTS];
     REVIEWS = [...INITIAL_REVIEWS];
   }
