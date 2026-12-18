@@ -2707,10 +2707,18 @@ function renderStorySlide() {
 
   const mediaContainer = document.getElementById("storyMediaContainer");
   const media = (prod.mediaUrls && prod.mediaUrls[0]) || BRAND_LOGO;
-  const isVid = media.match(/\.(mp4|webm|mov)/i);
-  mediaContainer.innerHTML = isVid
-    ? `<video class="story-bg-media" src="${media}" autoplay loop muted playsinline webkit-playsinline></video>`
-    : `<img class="story-bg-media" src="${media}" alt="${prod.name}">`;
+  const isVid = !!media.match(/\.(mp4|webm|mov)(\?|$)/i);
+  if (isVid) {
+    mediaContainer.innerHTML = `<video class="story-bg-media" src="${media}" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="${BRAND_LOGO}" referrerpolicy="no-referrer"></video>`;
+    const v = mediaContainer.querySelector("video");
+    if (v) {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.play().catch(() => {});
+    }
+  } else {
+    mediaContainer.innerHTML = `<img class="story-bg-media" src="${media}" alt="${prod.name}">`;
+  }
 
   const firstOpt = prod.options && prod.options.length ? prod.options[0] : { name: "1g", price: 0 };
   document.getElementById("storyCounterText").textContent = `${storyIndex + 1} / ${storyItems.length}`;
@@ -2799,10 +2807,44 @@ function renderCategories() {
   });
 }
 
+// =========================================
+// LECTURE VIDÉO OPTIMISÉE (OBSERVER + UNLOCK iOS)
+// =========================================
+let videoObserver = null;
+
+function setupVideoObserver() {
+  if (videoObserver) videoObserver.disconnect();
+  videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        video.muted = true;
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { rootMargin: "150px 0px", threshold: 0.1 });
+}
+
+function unlockVideos() {
+  document.querySelectorAll("video").forEach(v => {
+    v.muted = true;
+    const rect = v.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      v.play().catch(() => {});
+    }
+  });
+}
+window.addEventListener("touchstart", unlockVideos, { once: true, passive: true });
+window.addEventListener("click", unlockVideos, { once: true, passive: true });
+
 function renderProducts() {
   const grid = document.getElementById("productsGrid");
   const emptyBox = document.getElementById("emptyProducts");
   grid.innerHTML = "";
+  setupVideoObserver();
 
   let list = PRODUCTS.filter(p => {
     const matchCat = state.category === "Tout" || p.category === state.category;
@@ -2831,8 +2873,8 @@ function renderProducts() {
 
   list.forEach(prod => {
     const firstOpt = prod.options && prod.options.length ? prod.options[0] : { name: "1g", price: 0 };
-    const media = prod.mediaUrls[0] || BRAND_LOGO;
-    const isVid = media.match(/\.(mp4|webm|mov)/i);
+    const media = (prod.mediaUrls && prod.mediaUrls[0]) || BRAND_LOGO;
+    const isVid = !!media.match(/\.(mp4|webm|mov)(\?|$)/i);
     const isLiked = state.favorites.includes(prod.id);
     const showNewTag = isProductNew(prod);
 
@@ -2841,7 +2883,7 @@ function renderProducts() {
     card.innerHTML = `
       <div class="p-media-wrap">
         ${isVid
-          ? `<video class="p-media" src="${media}" autoplay loop muted playsinline webkit-playsinline></video>`
+          ? `<video class="p-media" src="${media}" loop muted autoplay playsinline webkit-playsinline preload="metadata" poster="${BRAND_LOGO}" referrerpolicy="no-referrer"></video>`
           : `<img class="p-media" src="${media}" alt="${prod.name}" loading="lazy">`}
         ${showNewTag ? `<span class="p-new-tag">New</span>` : ``}
         <button class="p-heart-btn ${isLiked ? 'liked' : ''}" aria-label="Favori">
@@ -2855,6 +2897,14 @@ function renderProducts() {
         <div class="p-price-line">dès ${formatMoney(firstOpt.price)} · ${firstOpt.name}</div>
       </div>
     `;
+
+    const vidEl = card.querySelector("video");
+    if (vidEl) {
+      vidEl.muted = true;
+      vidEl.defaultMuted = true;
+      vidEl.playsInline = true;
+      videoObserver.observe(vidEl);
+    }
 
     card.onclick = (e) => {
       if (e.target.closest(".p-heart-btn")) {
@@ -2979,10 +3029,18 @@ function openProductModal(prod) {
   prod.mediaUrls.forEach((url, i) => {
     const slide = document.createElement("div");
     slide.className = "media-slide";
-    const isVid = url.match(/\.(mp4|webm|mov)/i);
-    slide.innerHTML = isVid
-      ? `<video src="${url}" autoplay loop muted playsinline webkit-playsinline></video>`
-      : `<img src="${url}" alt="">`;
+    const isVid = !!url.match(/\.(mp4|webm|mov)(\?|$)/i);
+    if (isVid) {
+      slide.innerHTML = `<video src="${url}" autoplay loop muted controls playsinline webkit-playsinline preload="auto" poster="${BRAND_LOGO}" referrerpolicy="no-referrer"></video>`;
+      const v = slide.querySelector("video");
+      if (v) {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.play().catch(() => {});
+      }
+    } else {
+      slide.innerHTML = `<img src="${url}" alt="">`;
+    }
     slider.appendChild(slide);
 
     if (prod.mediaUrls.length > 1) {
@@ -3073,7 +3131,7 @@ function updateCartUI() {
     row.className = "cart-row";
     row.innerHTML = `
       <div class="cart-thumb">
-        ${item.isVid ? `<video src="${item.media}" autoplay loop muted playsinline></video>` : `<img src="${item.media}" alt="">`}
+        ${item.isVid ? `<video src="${item.media}" autoplay loop muted playsinline webkit-playsinline referrerpolicy="no-referrer"></video>` : `<img src="${item.media}" alt="">`}
       </div>
       <div class="cart-details">
         <h4>${item.name}</h4>
